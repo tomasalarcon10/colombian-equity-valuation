@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colombian Equity Valuation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<style>
+  :root { --ink:#1F2430; --muted:#5B6475; --grid:#E3E7EE; --teal:#00798C; --orange:#D9822B; --red:#B3412E; --light:#7FB8C2; --bg:#F6F7F9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Calibri, "Segoe UI", Carlito, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 24px; background:#fff; border-bottom:1px solid var(--grid); }
+  header h1 { font-size:20px; margin:0; } header .sub { color:var(--muted); font-size:13px; }
+  main { padding:18px 24px; max-width:1500px; margin:0 auto; }
+  .tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  .tabs button, .stabs button { font:inherit; font-size:14px; padding:7px 14px; border-radius:6px; border:1px solid var(--grid); background:#fff; cursor:pointer; color:var(--ink); }
+  .tabs button.on, .stabs button.on { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .card { background:#fff; border:1px solid var(--grid); border-radius:10px; padding:16px 20px; margin-bottom:18px; }
+  h3 { font-size:15px; margin:0 0 10px; }
+  .grid2 { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:18px; }
+  .kpis { display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; }
+  .kpi { border:1px solid var(--grid); border-radius:8px; padding:9px 12px; } .kpi .l { font-size:12px; color:var(--muted); } .kpi .v { font-size:22px; font-weight:700; }
+  .verdict { border-radius:8px; padding:9px 12px; color:#fff; } .verdict .l { font-size:12px; opacity:.85; } .verdict .v { font-size:22px; font-weight:700; text-transform:uppercase; }
+  .cheap { background:var(--teal); } .expensive { background:var(--red); } .fair { background:var(--orange); }
+  .sl { display:grid; grid-template-columns: 190px 1fr 70px; gap:8px; align-items:center; font-size:14px; margin:7px 0; }
+  .sl input { accent-color: var(--teal); } .sl span { text-align:right; font-weight:700; font-variant-numeric: tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th, td { padding:4px 7px; border-bottom:1px solid var(--grid); text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; } th { color:var(--muted); font-weight:600; }
+  .note { color:var(--muted); font-size:12.5px; margin:8px 0 0; } p.th { font-size:14.5px; line-height:1.5; margin:6px 0; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>How much are Ecopetrol, ISA, GEB and Bancolombia worth?</h1><div class="sub" id="sub"></div></header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="card"><div class="kpis" id="kpis"></div><p class="th" id="thesis"></p></div>
+  <div class="grid2">
+    <div class="card"><h3>Valuation range (COP per share)</h3><div id="football" style="height:300px"></div></div>
+    <div class="card"><h3>Your assumptions</h3><div id="sliders"></div><div id="live" class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:10px"></div>
+      <p class="note" id="why"></p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3 id="ptitle">Projection</h3><div id="proj" style="height:300px"></div></div>
+    <div class="card"><h3>Comparable companies</h3><table id="comps"></table><p class="note">Peers' current multiples (stockanalysis.com). Value per share applies the peer median to the company's latest twelve months; EV/EBITDA uses the same debt, cash, investments and minority bridge as the DCF.</p></div>
+  </div>
+  <div class="card"><div class="stabs tabs" id="stabs"></div><div style="overflow-x:auto"><table id="stmt"></table></div>
+    <p class="note">Millions of COP; fiscal years ending December; TTM = twelve months to September 2026. Source: company filings as compiled by stockanalysis.com.</p></div>
+</main>
+<script>/*ENGINE_JS*/</script>
+<script>
+const DATA = /*DATA*/null;
+const V = window.Valuation, M = DATA.model, R = DATA.metrics;
+const COL = { ink:"#1F2430", muted:"#5B6475", grid:"#E3E7EE", teal:"#00798C", orange:"#D9822B", red:"#B3412E", light:"#7FB8C2" };
+const cop = v => v == null ? "n/a" : Math.round(v).toLocaleString("en-US");
+const pct = (v, d = 1) => v == null ? "n/a" : (v * 100).toFixed(d) + "%";
+const tn = v => v == null ? "n/a" : (v / 1e6).toFixed(1) + "T";
+const LAY = extra => Object.assign({ margin: { l: 60, r: 20, t: 10, b: 40 }, font: { family: "Calibri, Arial", size: 12, color: COL.ink },
+  paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", showlegend: false }, extra);
+const CFG = { displayModeBar: false, responsive: true };
+let T = "ECOPETROL", P = null, S = "income-statement";
+
+const SL = { dcf: [["growth", "Revenue growth, years 1-5", -0.05, 0.2, 0.005, pct], ["ebit_margin", "EBIT margin from year 5", 0.05, 0.7, 0.005, pct],
+  ["sales_to_capital", "Sales to capital", 0.2, 3, 0.05, v => v.toFixed(2)], ["wacc", "WACC (COP)", 0.06, 0.2, 0.0025, pct],
+  ["terminal_growth", "Terminal growth (COP)", 0.0, 0.08, 0.0025, pct]],
+  residual_income: [["roe", "Long-run ROE", 0.05, 0.35, 0.0025, pct], ["growth", "Book growth, years 1-5", 0.0, 0.2, 0.0025, pct],
+  ["cost_of_equity", "Cost of equity (COP)", 0.08, 0.22, 0.0025, pct], ["terminal_growth", "Terminal growth (COP)", 0.0, 0.09, 0.0025, pct]] };
+
+function tabs() {
+  document.getElementById("tabs").innerHTML = Object.entries(M.companies).map(([t, c]) => `<button data-t="${t}" class="${t === T ? "on" : ""}">${c.name}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { T = b.dataset.t; open(); });
+}
+function open() {
+  tabs();
+  const c = M.companies[T], r = R.companies[T];
+  P = { ...c.scenarios.base };
+  const sc = r.scenarios, cls = r.verdict === "cheap" ? "cheap" : r.verdict === "expensive" ? "expensive" : "fair";
+  document.getElementById("kpis").innerHTML = `<div class="verdict ${cls}"><div class="l">Base case verdict</div><div class="v">${r.verdict}</div></div>
+    <div class="kpi"><div class="l">Price (COP)</div><div class="v">${cop(c.price)}</div></div>
+    <div class="kpi"><div class="l">Base value (COP)</div><div class="v">${cop(sc.base.value_per_share)}</div></div>
+    <div class="kpi"><div class="l">Upside</div><div class="v" style="color:${sc.base.upside >= 0 ? COL.teal : COL.red}">${pct(sc.base.upside, 0)}</div></div>
+    <div class="kpi"><div class="l">Bear / bull (COP)</div><div class="v" style="font-size:18px">${cop(sc.bear.value_per_share)} / ${cop(sc.bull.value_per_share)}</div></div>`;
+  document.getElementById("thesis").innerHTML = r.thesis;
+  document.getElementById("why").textContent = c.assumptions_text;
+  const sl = SL[c.model];
+  document.getElementById("sliders").innerHTML = sl.map(([k, l, lo, hi, st]) => `<div class="sl"><label>${l}</label><input type="range" id="s_${k}" min="${lo}" max="${hi}" step="${st}" value="${P[k]}"><span id="v_${k}"></span></div>`).join("") +
+    `<button id="reset" style="font:inherit;font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid ${COL.teal};background:#fff;color:${COL.teal};cursor:pointer">Back to base case</button>`;
+  sl.forEach(([k]) => document.getElementById("s_" + k).oninput = e => { P[k] = parseFloat(e.target.value); live(); });
+  document.getElementById("reset").onclick = open;
+  football(); comps(); stmt(); live();
+}
+function live() {
+  const c = M.companies[T];
+  SL[c.model].forEach(([k, , , , , f]) => document.getElementById("v_" + k).textContent = f(P[k]));
+  const r = c.model === "dcf" ? V.dcf(P) : V.residualIncome(P);
+  const rev = V.reverse(c.model, P, c.price);
+  const up = r.value_per_share / c.price - 1;
+  document.getElementById("live").innerHTML = `<div class="kpi"><div class="l">Value per share</div><div class="v" id="liveval">${cop(r.value_per_share)}</div></div>
+    <div class="kpi"><div class="l">Versus price</div><div class="v" style="color:${up >= 0 ? COL.teal : COL.red}">${pct(up, 0)}</div></div>` +
+    (c.model === "dcf" ? `<div class="kpi"><div class="l">Price implies</div><div class="v" style="font-size:15px">EBIT margin ${pct(rev.implied_ebit_margin)}<br>or WACC ${pct(rev.implied_wacc)}</div></div>`
+      : `<div class="kpi"><div class="l">Price implies</div><div class="v" style="font-size:15px">ROE ${pct(rev.implied_roe)}<br>or cost of equity ${pct(rev.implied_cost_of_equity)}</div></div>`);
+  const rows = r.rows, yrs = rows.map(x => "Y" + x[0]);
+  if (c.model === "dcf") {
+    document.getElementById("ptitle").textContent = "Free cash flow to the firm (trillions of COP)";
+    Plotly.react("proj", [{ type: "bar", x: yrs, y: rows.map(x => x[7] / 1e6), marker: { color: COL.teal }, name: "FCFF" },
+      { type: "scatter", mode: "lines+markers", x: yrs, y: rows.map(x => x[5] / 1e6), line: { color: COL.orange }, name: "NOPAT" }],
+      LAY({ showlegend: true, legend: { orientation: "h", y: -0.15 }, yaxis: { gridcolor: COL.grid } }), CFG);
+  } else {
+    document.getElementById("ptitle").textContent = "Excess return over the cost of equity (trillions of COP)";
+    Plotly.react("proj", [{ type: "bar", x: yrs, y: rows.map(x => x[3] / 1e6), marker: { color: rows.map(x => x[3] >= 0 ? COL.teal : COL.red) } }],
+      LAY({ yaxis: { gridcolor: COL.grid, zerolinecolor: COL.ink } }), CFG);
+  }
+}
+function football() {
+  const r = R.companies[T], c = M.companies[T];
+  const bars = [["DCF / residual income (bear to bull)", r.scenarios.bear.value_per_share, r.scenarios.bull.value_per_share]];
+  Object.entries(r.comps.implied).forEach(([k, v]) => bars.push(["Peers' median " + k, v * 0.9, v * 1.1]));
+  const y = bars.map(b => b[0]).reverse(), lo = bars.map(b => b[1]).reverse(), hi = bars.map(b => b[2]).reverse();
+  Plotly.react("football", [{ type: "bar", orientation: "h", y, x: hi.map((h, i) => h - lo[i]), base: lo, marker: { color: COL.light }, hovertemplate: "%{base:,.0f} to %{x:,.0f}<extra></extra>" },
+    { type: "scatter", mode: "markers", y: [y[y.length - 1]], x: [r.scenarios.base.value_per_share], marker: { color: COL.teal, size: 12, symbol: "diamond" }, hovertemplate: "base %{x:,.0f}<extra></extra>" }],
+    LAY({ margin: { l: 230, r: 20, t: 28, b: 40 }, xaxis: { gridcolor: COL.grid, title: { text: "COP per share; peers shown as +/-10% around the median", font: { size: 11, color: COL.muted } } },
+      shapes: [{ type: "line", x0: c.price, x1: c.price, yref: "paper", y0: 0, y1: 1, line: { color: COL.red, width: 3 } }],
+      annotations: [{ x: c.price, y: 1, yref: "paper", text: "price " + cop(c.price), showarrow: false, yanchor: "bottom", font: { color: COL.red } }] }), CFG);
+}
+function comps() {
+  const r = R.companies[T].comps;
+  const keys = Object.keys(r.median);
+  document.getElementById("comps").innerHTML = `<tr><th>Peer</th>${keys.map(k => `<th>${k.replace(" Ratio", "")}</th>`).join("")}<th>ROE</th></tr>` +
+    Object.entries(r.peers).map(([p, v]) => `<tr><td>${p}</td>${keys.map(k => `<td>${v[k] == null ? "n/a" : v[k].toFixed(1)}</td>`).join("")}<td>${pct(v["Return on Equity (ROE)"], 0)}</td></tr>`).join("") +
+    `<tr><td><b>Median</b></td>${keys.map(k => `<td><b>${r.median[k].toFixed(1)}</b></td>`).join("")}<td></td></tr>` +
+    `<tr><td>Value per share (COP)</td>${keys.map(k => { const m = { "PE Ratio": "P/E", "PB Ratio": "P/B", "EV / EBITDA": "EV/EBITDA" }[k]; return `<td>${cop(r.implied[m])}</td>`; }).join("")}<td></td></tr>`;
+}
+function stmt() {
+  const st = R.companies[T].statements;
+  document.getElementById("stabs").innerHTML = [["income-statement", "Income statement"], ["balance-sheet", "Balance sheet"], ["cash-flow-statement", "Cash flow"]]
+    .map(([k, l]) => `<button data-s="${k}" class="${k === S ? "on" : ""}">${l}</button>`).join("");
+  document.querySelectorAll("#stabs button").forEach(b => b.onclick = () => { S = b.dataset.s; stmt(); });
+  const s = st[S];
+  document.getElementById("stmt").innerHTML = `<tr><th></th>${s.columns.map(c => `<th>${c}</th>`).join("")}</tr>` +
+    Object.entries(s.rows).map(([k, v]) => `<tr><td>${k}</td>${v.map(x => `<td>${x == null ? "-" : (Math.abs(x) < 100000 && k.startsWith("EPS") ? x.toFixed(1) : cop(x))}</td>`).join("")}</tr>`).join("");
+}
+const mc = M.macro;
+document.getElementById("sub").textContent = `Prices of ${R.as_of}. COP risk-free rate ${pct(mc.tes_10y - mc.default_spread)} (10-year TES ${pct(mc.tes_10y)} minus Colombia's default spread ${pct(mc.default_spread)}), equity risk premium ${pct(mc.equity_risk_premium)} (Damodaran). Move the sliders to test your own view.`;
+open();
+</script>
+</body>
+</html>

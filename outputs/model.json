@@ -1,0 +1,348 @@
+{
+ "macro": {
+  "tes_10y": 0.1319,
+  "tes_date": "December 11, 2026",
+  "rating": "Baa3",
+  "default_spread": 0.0187,
+  "country_risk_premium": 0.0285,
+  "equity_risk_premium": 0.0708,
+  "tax_rate": 0.35,
+  "us_erp": 0.0446
+ },
+ "companies": {
+  "ECOPETROL": {
+   "name": "Ecopetrol",
+   "model": "dcf",
+   "price": 2234.922178988327,
+   "base": {
+    "shares": 41120.0,
+    "price": 2234.922178988327,
+    "market_cap": 91900000.0,
+    "net_income": 15236000.0,
+    "book_equity": 88070000.0,
+    "minority": 28881000.0,
+    "total_debt": 119515000.0,
+    "revenue": 132706000.0,
+    "ebit": 37467000.0,
+    "ebitda": 53779000.0,
+    "cash": 15505000.0,
+    "investments": 9364000.0,
+    "equity_income": 639000.0,
+    "ebit_margin": 0.28233086672795504
+   },
+   "cost_of_capital": {
+    "rf": 0.1132,
+    "erp": 0.0708,
+    "beta_unlevered": 0.46599999999999997,
+    "debt_to_equity": 1.3004896626768225,
+    "beta": 0.8599183188248095,
+    "cost_of_equity": 0.17408221697279652,
+    "cost_of_debt": 0.1382,
+    "equity_weight": 0.4346900645649552,
+    "wacc": 0.12645360163564554
+   },
+   "scenarios": {
+    "bear": {
+     "revenue": 132706000.0,
+     "ebit_margin0": 0.28233086672795504,
+     "growth": 0.02,
+     "terminal_growth": 0.04,
+     "ebit_margin": 0.2,
+     "sales_to_capital": 1.3,
+     "tax_rate": 0.36,
+     "wacc": 0.13645360163564554,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 15505000.0,
+     "investments": 9364000.0,
+     "debt": 119515000.0,
+     "minority": 28881000.0,
+     "shares": 41120.0
+    },
+    "base": {
+     "revenue": 132706000.0,
+     "ebit_margin0": 0.28233086672795504,
+     "growth": 0.045,
+     "terminal_growth": 0.04,
+     "ebit_margin": 0.25,
+     "sales_to_capital": 1.5,
+     "tax_rate": 0.36,
+     "wacc": 0.12645360163564554,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 15505000.0,
+     "investments": 9364000.0,
+     "debt": 119515000.0,
+     "minority": 28881000.0,
+     "shares": 41120.0
+    },
+    "bull": {
+     "revenue": 132706000.0,
+     "ebit_margin0": 0.28233086672795504,
+     "growth": 0.065,
+     "terminal_growth": 0.04,
+     "ebit_margin": 0.29,
+     "sales_to_capital": 1.7,
+     "tax_rate": 0.36,
+     "wacc": 0.11645360163564554,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 15505000.0,
+     "investments": 9364000.0,
+     "debt": 119515000.0,
+     "minority": 28881000.0,
+     "shares": 41120.0
+    }
+   },
+   "comps_implied": {
+    "P/E": 3903.4839494163425,
+    "P/B": 3330.4681420233464,
+    "EV/EBITDA": 2730.8831468871595
+   },
+   "assumptions_text": "Revenue follows oil prices and a slowly declining reserve base: nominal COP growth near inflation, so no real growth. Base EBIT margin 25% sits between 2025 (22%) and the 2021-2025 average (30%). Terminal growth 4% = inflation, zero real growth."
+  },
+  "ISA": {
+   "name": "ISA (Interconexi\u00f3n El\u00e9ctrica)",
+   "model": "dcf",
+   "price": 24990.99099099099,
+   "base": {
+    "shares": 1110.0,
+    "price": 24990.99099099099,
+    "market_cap": 27740000.0,
+    "net_income": 2362268.0,
+    "book_equity": 17222058.0,
+    "minority": 11191797.0,
+    "total_debt": 35120467.0,
+    "revenue": 16706389.0,
+    "ebit": 7430468.0,
+    "ebitda": 8489380.0,
+    "cash": 5310453.0,
+    "investments": 2584614.0,
+    "equity_income": 416807.0,
+    "ebit_margin": 0.4447680465239975
+   },
+   "cost_of_capital": {
+    "rf": 0.1132,
+    "erp": 0.0708,
+    "beta_unlevered": 0.31,
+    "debt_to_equity": 1.2660586517664023,
+    "beta": 0.5651108183309301,
+    "cost_of_equity": 0.15320984593782985,
+    "cost_of_debt": 0.13319999999999999,
+    "equity_weight": 0.44129484434151595,
+    "wacc": 0.11598340749163381
+   },
+   "scenarios": {
+    "bear": {
+     "revenue": 16706389.0,
+     "ebit_margin0": 0.4447680465239975,
+     "growth": 0.05,
+     "terminal_growth": 0.055,
+     "ebit_margin": 0.4,
+     "sales_to_capital": 0.45,
+     "tax_rate": 0.3,
+     "wacc": 0.1259834074916338,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 5310453.0,
+     "investments": 2584614.0,
+     "debt": 35120467.0,
+     "minority": 11191797.0,
+     "shares": 1110.0
+    },
+    "base": {
+     "revenue": 16706389.0,
+     "ebit_margin0": 0.4447680465239975,
+     "growth": 0.075,
+     "terminal_growth": 0.055,
+     "ebit_margin": 0.44,
+     "sales_to_capital": 0.5,
+     "tax_rate": 0.3,
+     "wacc": 0.11598340749163381,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 5310453.0,
+     "investments": 2584614.0,
+     "debt": 35120467.0,
+     "minority": 11191797.0,
+     "shares": 1110.0
+    },
+    "bull": {
+     "revenue": 16706389.0,
+     "ebit_margin0": 0.4447680465239975,
+     "growth": 0.095,
+     "terminal_growth": 0.055,
+     "ebit_margin": 0.47,
+     "sales_to_capital": 0.55,
+     "tax_rate": 0.3,
+     "wacc": 0.10598340749163382,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 5310453.0,
+     "investments": 2584614.0,
+     "debt": 35120467.0,
+     "minority": 11191797.0,
+     "shares": 1110.0
+    }
+   },
+   "comps_implied": {
+    "P/E": 20685.806270270266,
+    "P/B": 17997.82637837838,
+    "EV/EBITDA": 24968.53441441442
+   },
+   "assumptions_text": "Regulated, inflation-linked transmission revenue in Colombia, Brazil, Chile and Peru; 2021-2025 revenue grew 9% a year. Margin held at today's 44%. Low sales-to-capital: each peso of growth needs about two pesos of grid. Tax 30%, the blend of its countries. Terminal growth 5.5% = 4% inflation + 1.5% real (grid expansion)."
+  },
+  "GEB": {
+   "name": "Grupo Energ\u00eda Bogot\u00e1",
+   "model": "dcf",
+   "price": 2640.5228758169933,
+   "base": {
+    "shares": 9180.0,
+    "price": 2640.5228758169933,
+    "market_cap": 24240000.0,
+    "net_income": 2717277.0,
+    "book_equity": 18469791.0,
+    "minority": 493807.0,
+    "total_debt": 21075656.0,
+    "revenue": 7267416.0,
+    "ebit": 2354086.0,
+    "ebitda": 3285366.0,
+    "cash": 2981337.0,
+    "investments": 10321172.0,
+    "equity_income": 2285630.0,
+    "ebit_margin": 0.32392338624897765
+   },
+   "cost_of_capital": {
+    "rf": 0.1132,
+    "erp": 0.0708,
+    "beta_unlevered": 0.374,
+    "debt_to_equity": 0.8694577557755776,
+    "beta": 0.585365180429043,
+    "cost_of_equity": 0.15464385477437623,
+    "cost_of_debt": 0.13319999999999999,
+    "equity_weight": 0.5349144675297208,
+    "wacc": 0.12298834063465569
+   },
+   "scenarios": {
+    "bear": {
+     "revenue": 7267416.0,
+     "ebit_margin0": 0.32392338624897765,
+     "growth": 0.03,
+     "terminal_growth": 0.05,
+     "ebit_margin": 0.3,
+     "sales_to_capital": 0.6,
+     "tax_rate": 0.3,
+     "wacc": 0.1329883406346557,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 2981337.0,
+     "investments": 10321172.0,
+     "debt": 21075656.0,
+     "minority": 493807.0,
+     "shares": 9180.0
+    },
+    "base": {
+     "revenue": 7267416.0,
+     "ebit_margin0": 0.32392338624897765,
+     "growth": 0.055,
+     "terminal_growth": 0.05,
+     "ebit_margin": 0.33,
+     "sales_to_capital": 0.7,
+     "tax_rate": 0.3,
+     "wacc": 0.12298834063465569,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 2981337.0,
+     "investments": 22934089.203560743,
+     "debt": 21075656.0,
+     "minority": 493807.0,
+     "shares": 9180.0
+    },
+    "bull": {
+     "revenue": 7267416.0,
+     "ebit_margin0": 0.32392338624897765,
+     "growth": 0.07,
+     "terminal_growth": 0.05,
+     "ebit_margin": 0.35,
+     "sales_to_capital": 0.8,
+     "tax_rate": 0.3,
+     "wacc": 0.1129883406346557,
+     "years": 10,
+     "explicit_years": 5,
+     "cash": 2981337.0,
+     "investments": 22934089.203560743,
+     "debt": 21075656.0,
+     "minority": 493807.0,
+     "shares": 9180.0
+    }
+   },
+   "comps_implied": {
+    "P/E": 3294.476362745098,
+    "P/B": 2333.8733725490197,
+    "EV/EBITDA": 1892.7372145969493
+   },
+   "assumptions_text": "Consolidated gas transport and power grids valued by DCF. GEB's stakes in Enel Colombia, Vanti and others earn about 2.3 trillion COP a year (equity-method income, more than its own operating profit), so they are valued on those earnings at the cost of equity in the base and bull cases and at book value in the bear case. Terminal growth 5% = 4% inflation + 1% real."
+  },
+  "CIBEST": {
+   "name": "Grupo Cibest (Bancolombia)",
+   "model": "residual_income",
+   "price": 78017.48777337879,
+   "base": {
+    "shares": 944.66,
+    "price": 78017.48777337879,
+    "market_cap": 73700000.0,
+    "net_income": 4415372.0,
+    "book_equity": 38782997.0,
+    "minority": 1271216.0,
+    "total_debt": 34036228.0,
+    "roe": 0.11384813814156755
+   },
+   "cost_of_capital": {
+    "rf": 0.1132,
+    "erp": 0.0708,
+    "beta": 0.6,
+    "cost_of_equity": 0.15567999999999999
+   },
+   "scenarios": {
+    "bear": {
+     "book_equity": 38782997.0,
+     "roe0": 0.11384813814156755,
+     "roe": 0.13,
+     "growth": 0.05,
+     "terminal_growth": 0.06,
+     "cost_of_equity": 0.16568,
+     "years": 10,
+     "explicit_years": 5,
+     "shares": 944.66
+    },
+    "base": {
+     "book_equity": 38782997.0,
+     "roe0": 0.11384813814156755,
+     "roe": 0.16,
+     "growth": 0.08,
+     "terminal_growth": 0.06,
+     "cost_of_equity": 0.15567999999999999,
+     "years": 10,
+     "explicit_years": 5,
+     "shares": 944.66
+    },
+    "bull": {
+     "book_equity": 38782997.0,
+     "roe0": 0.11384813814156755,
+     "roe": 0.19,
+     "growth": 0.1,
+     "terminal_growth": 0.06,
+     "cost_of_equity": 0.14567999999999998,
+     "years": 10,
+     "explicit_years": 5,
+     "shares": 944.66
+    }
+   },
+   "comps_implied": {
+    "P/E": 51297.51201490483,
+    "P/B": 87036.55668706201
+   },
+   "assumptions_text": "Banks are valued on equity, not free cash flow. ROE moves from the latest twelve months (11%) to a long-run level by year 5; book value grows with retained earnings. Base long-run ROE 16% is the 2021-2024 average before the 2025 restructuring into Grupo Cibest. Terminal growth 6% = 4% inflation + 2% real credit growth."
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "note": "Every judgment in the valuation, in one place. Money in millions of COP. Rates are nominal COP. Edit and re-run src/report.py; the app lets you move the main ones.",
+ "common": {
+  "years": 10,
+  "explicit_years": 5,
+  "cost_of_debt_spread": {
+   "ECOPETROL": 0.025,
+   "ISA": 0.02,
+   "GEB": 0.02
+  },
+  "beta_choice": "Damodaran January 2026 industry unlevered betas (corrected for cash), relevered at each company's market debt to equity with the Colombian 35% tax rate",
+  "long_run_inflation": 0.04,
+  "why_inflation": "Colombian CPI inflation was 6.6% in November 2026 (Trading Economics), above the 3% target, with forecasts of 5% for 2027 and 3.2% for 2028. Long-run nominal growth uses 4%: the target plus a margin for repeated misses. Terminal growth = 4% + real growth."
+ },
+ "ECOPETROL": {
+  "model": "dcf",
+  "industry_betas": {
+   "Oil/Gas (Production and Exploration)": 0.6,
+   "Oil/Gas (Integrated)": 0.2,
+   "Power": 0.2
+  },
+  "why_betas": "Blend by business: upstream about 60% of operating profit, refining and logistics about 20%, ISA's power transmission (consolidated) about 20%.",
+  "tax_rate": 0.36,
+  "terminal_growth": 0.04,
+  "scenarios": {
+   "bear": {
+    "growth": 0.02,
+    "ebit_margin": 0.2,
+    "sales_to_capital": 1.3,
+    "wacc_shift": 0.01
+   },
+   "base": {
+    "growth": 0.045,
+    "ebit_margin": 0.25,
+    "sales_to_capital": 1.5,
+    "wacc_shift": 0.0
+   },
+   "bull": {
+    "growth": 0.065,
+    "ebit_margin": 0.29,
+    "sales_to_capital": 1.7,
+    "wacc_shift": -0.01
+   }
+  },
+  "why": "Revenue follows oil prices and a slowly declining reserve base: nominal COP growth near inflation, so no real growth. Base EBIT margin 25% sits between 2025 (22%) and the 2021-2025 average (30%). Terminal growth 4% = inflation, zero real growth."
+ },
+ "ISA": {
+  "model": "dcf",
+  "industry_betas": {
+   "Power": 1.0
+  },
+  "why_betas": "Regulated power transmission and toll roads; Damodaran's Power industry.",
+  "tax_rate": 0.3,
+  "terminal_growth": 0.055,
+  "scenarios": {
+   "bear": {
+    "growth": 0.05,
+    "ebit_margin": 0.4,
+    "sales_to_capital": 0.45,
+    "wacc_shift": 0.01
+   },
+   "base": {
+    "growth": 0.075,
+    "ebit_margin": 0.44,
+    "sales_to_capital": 0.5,
+    "wacc_shift": 0.0
+   },
+   "bull": {
+    "growth": 0.095,
+    "ebit_margin": 0.47,
+    "sales_to_capital": 0.55,
+    "wacc_shift": -0.01
+   }
+  },
+  "why": "Regulated, inflation-linked transmission revenue in Colombia, Brazil, Chile and Peru; 2021-2025 revenue grew 9% a year. Margin held at today's 44%. Low sales-to-capital: each peso of growth needs about two pesos of grid. Tax 30%, the blend of its countries. Terminal growth 5.5% = 4% inflation + 1.5% real (grid expansion)."
+ },
+ "GEB": {
+  "model": "dcf",
+  "industry_betas": {
+   "Power": 0.6,
+   "Oil/Gas Distribution": 0.4
+  },
+  "why_betas": "Power transmission and distribution (about 60%) and natural gas transport through TGI (about 40%).",
+  "tax_rate": 0.3,
+  "terminal_growth": 0.05,
+  "scenarios": {
+   "bear": {
+    "growth": 0.03,
+    "ebit_margin": 0.3,
+    "sales_to_capital": 0.6,
+    "wacc_shift": 0.01,
+    "associates": "book"
+   },
+   "base": {
+    "growth": 0.055,
+    "ebit_margin": 0.33,
+    "sales_to_capital": 0.7,
+    "wacc_shift": 0.0,
+    "associates": "capitalized"
+   },
+   "bull": {
+    "growth": 0.07,
+    "ebit_margin": 0.35,
+    "sales_to_capital": 0.8,
+    "wacc_shift": -0.01,
+    "associates": "capitalized"
+   }
+  },
+  "why": "Consolidated gas transport and power grids valued by DCF. GEB's stakes in Enel Colombia, Vanti and others earn about 2.3 trillion COP a year (equity-method income, more than its own operating profit), so they are valued on those earnings at the cost of equity in the base and bull cases and at book value in the bear case. Terminal growth 5% = 4% inflation + 1% real."
+ },
+ "CIBEST": {
+  "model": "residual_income",
+  "equity_beta": 0.6,
+  "why_betas": "Average of Damodaran's money-center (0.76) and regional (0.40) bank equity betas.",
+  "terminal_growth": 0.06,
+  "scenarios": {
+   "bear": {
+    "roe": 0.13,
+    "growth": 0.05,
+    "coe_shift": 0.01
+   },
+   "base": {
+    "roe": 0.16,
+    "growth": 0.08,
+    "coe_shift": 0.0
+   },
+   "bull": {
+    "roe": 0.19,
+    "growth": 0.1,
+    "coe_shift": -0.01
+   }
+  },
+  "why": "Banks are valued on equity, not free cash flow. ROE moves from the latest twelve months (11%) to a long-run level by year 5; book value grows with retained earnings. Base long-run ROE 16% is the 2021-2024 average before the 2025 restructuring into Grupo Cibest. Terminal growth 6% = 4% inflation + 2% real credit growth."
+ }
+}
